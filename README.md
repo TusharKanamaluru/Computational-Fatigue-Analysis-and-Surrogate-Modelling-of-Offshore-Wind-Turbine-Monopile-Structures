@@ -55,4 +55,39 @@ Run the scripts in the following order:
 - The model assumes a fixed water depth and monopile geometry.
 - Predictions have not been validated against field measurements.
 
+## Computational Verification
+
+The complete computational workflow was executed successfully using GitHub Actions with Python 3.12.
+
+The workflow includes environmental data generation, fatigue dataset construction, surrogate model training, evaluation, and figure generation.
+
+### Model Performance
+
+| Metric | Random Forest | XGBoost |
+|---|---:|---:|
+| R² (log space) | 0.9986 | 0.9954 |
+| R² (raw space) | 0.9571 | 0.9173 |
+| MAE (log space) | 0.0123 | 0.0203 |
+| MAPE | 2.8% | 4.8% |
+| Training time | 0.70 s | 0.14 s |
+| Inference time | 67.08 µs/sample | 3.83 µs/sample |
+
+### Engineering Interpretation
+
+Random Forest achieved higher predictive accuracy, while XGBoost demonstrated substantially faster inference.
+
+XGBoost was selected as the preferred surrogate model for applications where computational speed is prioritized.
+
+The Random Forest results reproduced the original reported values to the displayed precision. Minor differences were observed in XGBoost performance.
+
+These results were obtained using synthetic environmental data and a simplified physics-based fatigue model. They do not establish predictive accuracy against measured offshore fatigue damage.
+
+### Reproducibility
+
+The computational workflow can be executed through GitHub Actions using the `Verify Offshore Fatigue Model` workflow.
+
+https://github.com/TusharKanamaluru/Computational-Fatigue-Analysis-and-Surrogate-Modelling-of-Offshore-Wind-Turbine-Monopile-Structures/actions/runs/50242970446
+
+The workflow regenerates results within the GitHub Actions environment without overwriting the original repository files.
+
 
