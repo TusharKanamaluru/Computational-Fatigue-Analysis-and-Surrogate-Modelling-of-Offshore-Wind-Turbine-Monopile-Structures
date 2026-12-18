@@ -55,9 +55,4 @@ Run the scripts in the following order:
 - The model assumes a fixed water depth and monopile geometry.
 - Predictions have not been validated against field measurements.
 
-## Source and Attribution
 
-This repository republishes the fatigue surrogate modelling framework developed by Opeyemi Bamidele, with permission. The original numerical results, datasets, and figures are retained. The original MIT license and copyright notice are preserved in the `LICENSE` file.
-
-Original repository:
-https://github.com/Opeyemi-Bamidele/fatigue_surrogate_modeling/
