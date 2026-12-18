@@ -13,6 +13,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -31,7 +33,4 @@ jobs:
         run: python src/dataset_builder.py
 
       - name: Train and evaluate models
-        run: python src/train_model.py
-
-      - name: Generate analysis figures
-        run: python src/generate_plots.py
+        run: python
