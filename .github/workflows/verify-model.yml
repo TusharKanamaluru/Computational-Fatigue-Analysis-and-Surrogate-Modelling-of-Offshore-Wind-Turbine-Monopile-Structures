@@ -11,10 +11,12 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          ref: main
+      - name: Checkout SHA-256 repository
+        run: |
+          git init --object-format=sha256
+          git remote add origin "https://github.com/${{ github.repository }}.git"
+          git fetch --depth=1 origin main
+          git checkout -B main FETCH_HEAD
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -33,4 +35,7 @@ jobs:
         run: python src/dataset_builder.py
 
       - name: Train and evaluate models
-        run: python
+        run: python src/train_model.py
+
+      - name: Generate analysis figures
+        run: python src/generate_plots.py
