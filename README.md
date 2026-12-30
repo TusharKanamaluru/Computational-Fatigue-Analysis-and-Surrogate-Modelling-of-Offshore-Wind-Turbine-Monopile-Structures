@@ -72,6 +72,32 @@ The workflow includes environmental data generation, fatigue dataset constructio
 | Training time | 0.70 s | 0.14 s |
 | Inference time | 67.08 µs/sample | 3.83 µs/sample |
 
+## Results and Visualisation
+
+### 1. Predicted vs Actual Fatigue Damage
+
+![Predicted vs Actual Fatigue Damage](figures/predicted_vs_actual.png)
+
+This figure compares fatigue damage predicted by the surrogate model with values calculated using the physics-based fatigue framework. The comparison illustrates the model's ability to approximate the computational fatigue results.
+
+### 2. Residual Analysis
+
+![Residual Analysis](figures/residuals.png)
+
+The residual plot illustrates the differences between predicted and calculated fatigue damage values, providing insight into prediction errors and potential systematic deviations.
+
+### 3. Feature Importance
+
+![Feature Importance](figures/feature_importance.png)
+
+This figure illustrates the relative influence of environmental input parameters on the surrogate model's predictions, helping identify the variables most relevant to fatigue damage estimation.
+
+### 4. Computational Speed Comparison
+
+![Computational Speed Comparison](figures/speed_comparison.png)
+
+This figure compares the computational performance of the evaluated models, highlighting the trade-off between predictive accuracy and computational efficiency.
+
 ### Engineering Interpretation
 
 Random Forest achieved higher predictive accuracy, while XGBoost demonstrated substantially faster inference.
